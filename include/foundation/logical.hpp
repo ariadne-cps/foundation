@@ -821,9 +821,11 @@ inline ApproximateKleenean NaiveKleenean::check(Effort e) const {
 }
 
 /** @brief Boolean decision selected from partially decidable alternatives.
- *  @details The choice scans both predicates at increasing effort and
- *  returns as soon as one is definitely true. This realizes the
- *  multivalued choice principle discussed by Park et al. \cite ParkEtAl2024.
+ *  @details This local search checks both predicates at increasing effort
+ *  and returns as soon as one is definitely true. It is an effort-dovetailing
+ *  policy over two semidecidable alternatives. Park et al.
+ *  \cite ParkEtAl2024 provide broader context on exact-real computation,
+ *  not a specification or source for this particular search algorithm.
  *  For a fixed evidence sequence the evaluation order is deterministic;
  *  if both alternatives are established at the same effort, the first wins.
  *  No termination guarantee is made in the absence of a witness.
@@ -852,9 +854,10 @@ inline NondeterministicBoolean choose(LowerKleenean pt, LowerKleenean pf) {
 //! Returns an index \a i such that \c p[i] is definitely \c true, if one exists.
 //! Loops indefinitely if no \c p[i] can be shown to be definitely \c true.
 //! The search interleaves finite checks in increasing effort and scans
-//! indices in order at each effort. See the multivalued choice operation
-//! in \cite ParkEtAl2024. The guarantee presupposes terminating checks
-//! and a positive witness at representable effort.
+//! indices in order at each effort. This is Ariadne's local effort-dovetailing
+//! policy; Park et al. \cite ParkEtAl2024 provide broader context on exact-real
+//! computation, not the source of this search algorithm. The guarantee
+//! presupposes terminating checks and a positive witness at representable effort.
 SizeType nondeterministic_choose_index(const Array<LowerKleenean>& p);
 
 /** @brief Conditional alternative pairing a logical predicate with a term. */

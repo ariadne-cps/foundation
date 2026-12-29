@@ -24,9 +24,11 @@
 
 /** @file logical.cpp
  *  @brief Lazy logical expressions and witness-based selection.
- *  @details The effort-interleaved selection implements the principle
- *  of multivalued choice \cite ParkEtAl2024; finite logical evidence
- *  and its computational interpretation are described in \cite CollinsEtAl2025.
+ *  @details The local effort-dovetailing search selects between two
+ *  semidecidable alternatives. Park et al. \cite ParkEtAl2024 provide broader
+ *  context on exact-real computation, not the source of this algorithm.
+ *  Finite logical evidence and its computational interpretation are
+ *  described in Section 4.1 of \cite CollinsEtAl2025.
  */
 
 #include "foundation/logical.hpp"
@@ -201,7 +203,7 @@ OutputStream& operator<<(OutputStream& os, LogicalValue l) {
 const Indeterminate indeterminate = Indeterminate();
 
 // Check each candidate once per effort, rather than waiting for an
-// inconclusive candidate to decide. See the multivalued choice in Park et al.
+// inconclusive candidate to decide. This is a local dovetailing policy.
 Bool NondeterministicBoolean::_choose(LowerKleenean p1, LowerKleenean p2) {
     Effort eff(0u);
     while (true) {
