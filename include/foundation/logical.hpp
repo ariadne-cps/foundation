@@ -96,6 +96,11 @@ namespace Detail {
 
 //! \ingroup LogicalTypes
 //! \brief An enumeration containing the possible values of a logical variable.
+//! \details On FALSE, INDETERMINATE and TRUE, conjunction, disjunction
+//! and negation agree with the strong three-valued connectives of Kleene
+//! \cite Kleene1952. LIKELY and UNLIKELY extend this representation
+//! with approximate evidence; they are not additional values of Kleene's
+//! original logic. See the Ariadne logical types in \cite CollinsEtAl2025.
 enum class LogicalValue : ComparableEnumerationType {
     FALSE = -2,        //!< Definitely not true.
     UNLIKELY = -1,     //!< Considered unlikely to be true.
@@ -685,6 +690,8 @@ class ValidatedNegatedSierpinskian : public Logical<ValidatedNegatedSierpinskian
 //! \ingroup LogicSubModule
 //! \brief A logical class representing a value of a quasidecidable predicate,
 //! either a Kleenean value \ref Kleenean::check "check"ed using some \ref Effort, or applied directly to a Validated object.
+//! \details The finite evidence representation and effort-based checking
+//! are described in Section 4.1 of \cite CollinsEtAl2025.
 //! \sa Kleenean
 class ValidatedKleenean : public Logical<ValidatedKleenean, LogicalValue> {
     typedef Logical<ValidatedKleenean, LogicalValue> Base;
@@ -813,7 +820,14 @@ inline ApproximateKleenean NaiveKleenean::check(Effort e) const {
     return ApproximateKleenean(this->repr().check(e));
 }
 
-/** @brief Boolean decision selected from partially decidable alternatives. */
+/** @brief Boolean decision selected from partially decidable alternatives.
+ *  @details The choice scans both predicates at increasing effort and
+ *  returns as soon as one is definitely true. This realizes the
+ *  multivalued choice principle discussed by Park et al. \cite ParkEtAl2024.
+ *  For a fixed evidence sequence the evaluation order is deterministic;
+ *  if both alternatives are established at the same effort, the first wins.
+ *  No termination guarantee is made in the absence of a witness.
+ */
 class NondeterministicBoolean {
     LowerKleenean _pt;
     LowerKleenean _pf;
@@ -836,7 +850,11 @@ inline NondeterministicBoolean choose(LowerKleenean pt, LowerKleenean pf) {
 
 //! \relates LowerKleenean
 //! Returns an index \a i such that \c p[i] is definitely \c true, if one exists.
-//! Loops infinitely if no \c p[i] can be shown to be definitely \c true.
+//! Loops indefinitely if no \c p[i] can be shown to be definitely \c true.
+//! The search interleaves finite checks in increasing effort and scans
+//! indices in order at each effort. See the multivalued choice operation
+//! in \cite ParkEtAl2024. The guarantee presupposes terminating checks
+//! and a positive witness at representable effort.
 SizeType nondeterministic_choose_index(const Array<LowerKleenean>& p);
 
 /** @brief Conditional alternative pairing a logical predicate with a term. */

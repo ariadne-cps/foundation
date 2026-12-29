@@ -22,6 +22,13 @@
  *  along with Ariadne Foundation. If not, see <https://www.gnu.org/licenses/>.
  */
 
+/** @file logical.cpp
+ *  @brief Lazy logical expressions and witness-based selection.
+ *  @details The effort-interleaved selection implements the principle
+ *  of multivalued choice \cite ParkEtAl2024; finite logical evidence
+ *  and its computational interpretation are described in \cite CollinsEtAl2025.
+ */
+
 #include "foundation/logical.hpp"
 
 #include "utility/macros.hpp"
@@ -193,6 +200,8 @@ OutputStream& operator<<(OutputStream& os, LogicalValue l) {
 
 const Indeterminate indeterminate = Indeterminate();
 
+// Check each candidate once per effort, rather than waiting for an
+// inconclusive candidate to decide. See the multivalued choice in Park et al.
 Bool NondeterministicBoolean::_choose(LowerKleenean p1, LowerKleenean p2) {
     Effort eff(0u);
     while (true) {

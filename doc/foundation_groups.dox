@@ -1,0 +1,16 @@
+/** \defgroup LogicSubModule Logic
+ *  \brief Logical values, predicates, evidence and decision procedures.
+ *  \details Includes Boolean and Kleenean types, their one-sided variants
+ *  and the effort used to check effective predicates.
+ */
+
+/** \defgroup LogicalTypes Logical types and decisions
+ *  \ingroup LogicSubModule
+ *  \brief Logical values and operations for deciding or interpreting them.
+ */
+
+/** \defgroup ParadigmSubModule Computational paradigms
+ *  \brief Tags describing the information and guarantees provided by a type.
+ *  \details Distinguishes exact, effective, validated and approximate
+ *  computation, as well as internal built-in and raw tags.
+ */

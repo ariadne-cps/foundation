@@ -24,6 +24,11 @@
 
 /** @file foundation/paradigm.hpp
  *  @brief Computational paradigms and their associated type tags.
+ *  @details The exact, effective, validated and approximate information
+ *  categories are Ariadne's conceptual framework, described in
+ *  Section 3.3 of \cite CollinsEtAl2025. Effective information is grounded
+ *  in computable analysis \cite Weihrauch2000. The C++ tag hierarchy
+ *  and traits are the local implementation of this distinction.
  */
 
 #ifndef ARIADNE_PARADIGM_HPP

@@ -1,4 +1,3 @@
-
 # Ariadne Foundation
 
 [![Format](https://github.com/ariadne-cps/foundation/actions/workflows/format.yml/badge.svg)](https://github.com/ariadne-cps/foundation/actions/workflows/format.yml)
@@ -9,53 +8,51 @@
 [![Coverage Status](https://github.com/ariadne-cps/foundation/actions/workflows/coverage.yml/badge.svg)](https://github.com/ariadne-cps/foundation/actions/workflows/coverage.yml)
 [![codecov](https://codecov.io/gh/ariadne-cps/foundation/branch/main/graph/badge.svg)](https://codecov.io/gh/ariadne-cps/foundation)
 
-Foundation provides the low-level computational paradigms and logical types used by Ariadne. Although independently maintained and usable, this repository is also part of the [Ariadne repository structure](https://github.com/ariadne-cps/ariadne/blob/main/doc/structure.md).
+Ariadne Foundation provides the computational paradigms, logical types and evidence abstractions used by Ariadne. Although independently maintained and usable, this repository is also part of the [Ariadne repository structure](https://github.com/ariadne-cps/ariadne/blob/main/doc/structure.md).
 
-Its only Ariadne dependency is [ariadne-cps/utility](https://github.com/ariadne-cps/utility). Build configuration is shared through [ariadne-cps/build](https://github.com/ariadne-cps/build).
+## Features
+
+- Computational paradigm tags distinguish exact, effective, validated and approximate information.
+- Boolean, Kleenean and Sierpinskian logical types express decidable, partially decidable and one-sided predicates.
+- Effort-based evaluation checks effective predicates and returns finite logical evidence.
+- Logical operators and evidence queries combine and interpret the results of predicate checks.
+- Witness-based choice selects an alternative whose predicate can be established.
+- Representation wrappers support printing the underlying representation of values.
+
+## Dependencies
+
+- A C++20 compiler, CMake and Git are required.
+- [Ariadne Utility](https://github.com/ariadne-cps/utility) is the direct production dependency.
+- [Ariadne Build](https://github.com/ariadne-cps/build) provides the shared CMake infrastructure; required submodules are initialized by CMake.
+- [Ariadne Testing](https://github.com/ariadne-cps/testing) is used only for tests.
+- Python 3.11 or later with development headers and [Ariadne Python Common](https://github.com/ariadne-cps/python-common) are required for optional Python bindings.
+- Doxygen is optional for generating API documentation; Python 3, BibTeX and Perl are required for citations.
 
 ## Build
 
-Clone the repository together with its Git submodules:
-
 ```bash
-git clone --recurse-submodules https://github.com/ariadne-cps/foundation.git
+git clone https://github.com/ariadne-cps/foundation.git
 cd foundation
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --parallel --target ariadne-foundation bindings
 cmake --install build-release --prefix install
 ```
 
-A C++20 compiler, CMake and Python 3.11+ with development headers are required
-for building the optional Python bindings.
+For C++ only, configure with `-DBUILD_PYTHON_BINDINGS=OFF` and build the `ariadne-foundation` target. Include `ariadne-foundation.hpp` in C++ or import `pyariadne_foundation` when Python bindings are built.
 
-## Tests
-
-Build and run the C++ and Python tests independently in Debug mode.
-Install `pytest` for the chosen Python interpreter first.
+Generate the API documentation, including the bibliography, with:
 
 ```bash
-python -m pip install pytest
-cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug -DPYTHON_ENFORCE_TESTS=ON
-cmake --build build-debug --parallel --target tests
-ctest --test-dir build-debug -LE python --output-on-failure
-ctest --test-dir build-debug -L python --output-on-failure
+cmake -S . -B build-release -DDOXYFILE_LATEX=OFF
+cmake --build build-release --target doc-html
 ```
 
-## Sanitizers
+## Scientific methods and attribution
 
-The Sanitizers workflow runs two independent Debug jobs on Ubuntu with Clang:
-ThreadSanitizer for data races, and AddressSanitizer + UndefinedBehaviorSanitizer
-for memory errors and undefined behavior. Python bindings are disabled in these jobs.
+To the best of our knowledge and ability, the scientific methods used in Ariadne Foundation, together with their origins in the scientific literature, are documented in the corresponding Doxygen source code documentation. We distinguish established methods from local implementations and methods supplied by external libraries, and welcome corrections and additional references.
 
-## Coverage
+## Contribution guidelines
 
-Configure a separate Debug build with coverage enabled:
+If you would like to contribute to Ariadne Foundation, please contact the developer:
 
-```bash
-mkdir build-coverage
-cd build-coverage
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DCOVERAGE=ON
-cmake --build . --parallel --target coverage
-```
-
-On Ubuntu coverage is generated with GCC/lcov. On macOS it is generated with AppleClang/LLVM coverage tools.
+- Luca Geretti <luca.geretti@univr.it>
