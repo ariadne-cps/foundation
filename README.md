@@ -40,6 +40,8 @@ cmake --install build-release --prefix install
 
 For C++ only, configure with `-DBUILD_PYTHON_BINDINGS=OFF` and build the `ariadne-foundation` target. Include `ariadne-foundation.hpp` in C++ or import `pyariadne_foundation` when Python bindings are built.
 
+For development, see the [development guide](doc/development.md) for C++ and Python tests, sanitizers and coverage.
+
 Generate the API documentation, including the bibliography, with:
 
 ```bash
