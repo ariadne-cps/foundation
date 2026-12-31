@@ -2,6 +2,7 @@
  *  \brief Logical values, predicates, evidence and decision procedures.
  *  \details Includes Boolean and Kleenean types, their one-sided variants
  *  and the effort used to check effective predicates.
+ *  \see foundation_background_page
  */
 
 /** \defgroup LogicalTypes Logical types and decisions

@@ -1,0 +1,12 @@
+/** \page foundation_background_page Mathematical foundations
+ *
+ * Historical mathematical chapters from the monolithic Ariadne manual, retained
+ * with their original attribution. These chapters are available for background
+ * reading; their mathematical and implementation claims have not yet been
+ * fully reviewed against the current modular library. For current API contracts
+ * consult the public declarations and the logical and paradigm groups.
+ *
+ * - \subpage computable_analysis_page
+ * - \subpage logic_page
+ * - \subpage topology_page
+ */
