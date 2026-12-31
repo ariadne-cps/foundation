@@ -130,7 +130,7 @@ A complete representation is obtained if we allow \f$\mathtt{0}^*\mathtt{1} \{\m
 It turns out that there are two possible interpretations of the %Sierpinskian type.
 To see this, note that the %Sierpinskians are a subtype of the %Kleeneans, so have a natural inclusion \f$\mathbb{S}\hookrightarrow\mathbb{K}\f$.
 However, since the indeterminate value \f$I\f$ denotes an unknown (or unknowable) value, there is also a natural projection \f$\mathbb{K}\to\mathbb{S}\f$ given by \f$T \mapsto T\f$ and \f$F,I \, \mapsto I\f$.
-The composition is \emph{not} the identity on \f$\mathbb{K}\f$, so loses information.
+The composition is <em>not</em> the identity on \f$\mathbb{K}\f$, so loses information.
 The inclusion of \f$\mathbb{S}\f$ in \f$\mathbb{K}\f$ loses the information that the value is not \f$F\f$, whereas the projection of \f$\mathbb{K}\f$ onto \f$\mathbb{S}\f$ loses the information that the value is \f$F\f$.
 The "weak" interpretation of %Sierpinskian is the result of a predicate for which we have not tested for falseness, only truth.
 This is useful when only a definitely true value is relevant, or when only partial information about the object is available.
