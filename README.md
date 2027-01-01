@@ -49,6 +49,11 @@ cmake -S . -B build-release -DDOXYFILE_LATEX=OFF
 cmake --build build-release --target doc-html
 ```
 
+Open `build-release/docs/html/index.html` and select **Manuals** for the
+mathematical background on computable analysis, logic and topology. The
+catalogue includes the manuals of the configured functional dependencies.
+The recovered historical chapters are not current API specifications.
+
 ## Scientific methods and attribution
 
 To the best of our knowledge and ability, the scientific methods used in Ariadne Foundation, together with their origins in the scientific literature, are documented in the corresponding Doxygen source code documentation. We distinguish established methods from local implementations and methods supplied by external libraries, and welcome corrections and additional references.
